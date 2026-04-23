@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LuxeStay Concierge — AI Hospitality Assistant</title>
+<meta name="description" content="24/7 AI-powered concierge for LuxeStay Hotels. Book rooms, request services, and get instant answers."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SPLIT LAYOUT WRAPPER -->
+<div class="split-layout">
+
+  <!-- ====== LEFT PANEL — Branding & Info ====== -->
+  <div class="info-panel">
+    <div class="info-panel-inner">
+
+      <!-- Brand -->
+      <div class="brand-block">
+        <div class="brand-logo">
+          <span class="brand-star">✦</span>
+        </div>
+        <h1 class="brand-name">LuxeStay<br/><span>Hotels</span></h1>
+        <p class="brand-tagline">Where every moment is crafted for you</p>
+      </div>
+
+      <!-- Divider -->
+      <div class="info-divider"></div>
+
+      <!-- Headline copy -->
+      <div class="info-copy">
+        <div class="info-badge">✨ Elevate Your Stay</div>
+        <h2 class="info-headline">Your <em>Personal</em><br/>AI Concierge</h2>
+        <p class="info-sub">
+          Experience hospitality reimagined. Aria anticipates your needs before you even ask, offering tailored recommendations, instant bookings, and flawless luxury service around the clock. Your perfect escape is just a message away.
+        </p>
+      </div>
+
+      <!-- Feature Carousel -->
+      <div class="feature-carousel">
+        <div class="feat-slide slide-1">
+          <span class="feat-icon">🏨</span>
+          <div>
+            <strong>Instant Room Booking</strong>
+            <p>Reserve your suite in seconds — no queues, no waiting.</p>
+          </div>
+        </div>
+        <div class="feat-slide slide-2">
+          <span class="feat-icon">🍽️</span>
+          <div>
+            <strong>Dining & Room Service</strong>
+            <p>Order from our Michelin-starred menu, anytime you desire.</p>
+          </div>
+        </div>
+        <div class="feat-slide slide-3">
+          <span class="feat-icon">🧖</span>
+          <div>
+            <strong>Spa & Wellness</strong>
+            <p>Book treatments and rejuvenation sessions with one message.</p>
+          </div>
+        </div>
+        <div class="feat-slide slide-4">
+          <span class="feat-icon">🚗</span>
+          <div>
+            <strong>Transfers & Excursions</strong>
+            <p>Luxury transport and curated local experiences at your fingertips.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-pill">
+          <span class="stat-num">24/7</span>
+          <span class="stat-lbl">Concierge</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-pill">
+          <span class="stat-num">&lt;1s</span>
+          <span class="stat-lbl">Response</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-pill">
+          <span class="stat-num">256-bit</span>
+          <span class="stat-lbl">Encrypted</span>
+        </div>
+      </div>
+
+      <!-- Trust badge -->
+      <p class="trust-line">🔐 GDPR Compliant &nbsp;·&nbsp; PCI-DSS Certified &nbsp;·&nbsp; ISO 27001</p>
+    </div>
+  </div>
+
+  <!-- ====== RIGHT PANEL — Chatbot ====== -->
+  <div class="chat-panel">
+    <div class="chat-container" id="chatContainer" role="main" aria-label="AI Concierge Chat">
+
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="avatar-wrap">
+          <div class="avatar" aria-hidden="true">✦</div>
+          <div class="status-dot" title="Online"></div>
+        </div>
+        <div class="header-info">
+          <h2 class="bot-name">Aria</h2>
+          <span class="bot-role">AI Concierge · LuxeStay Hotels</span>
+        </div>
+        <div class="header-actions">
+          <button class="hdr-btn" id="securityBtn" title="Security Info" aria-label="Security Information">🔒</button>
+          <button class="hdr-btn" id="clearBtn" title="Clear Chat" aria-label="Clear Chat">🗑</button>
+        </div>
+      </div>
+
+      <!-- Security Banner -->
+      <div class="security-bar" id="securityBar" aria-live="polite">
+        <span>🔐 AES-256 Encrypted · GDPR Compliant · Data auto-purged in 24h</span>
+      </div>
+
+      <!-- System Status -->
+      <div class="sys-status" id="sysStatus">
+        <span class="sys-dot green"></span><span id="sysLabel">All systems operational</span>
+        <span class="latency-badge" id="latencyBadge">~120ms</span>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-wrap" id="messagesWrap" role="log" aria-live="polite" aria-label="Conversation">
+      </div>
+
+      <!-- Quick Replies -->
+      <div class="quick-replies" id="quickReplies" aria-label="Quick reply options"></div>
+
+      <!-- Input -->
+      <div class="input-bar">
+        <div class="input-wrap">
+          <textarea id="userInput" class="user-input" rows="1"
+            placeholder="Ask Aria anything…"
+            aria-label="Type your message"
+            maxlength="500"></textarea>
+          <button id="micBtn" class="mic-btn" aria-label="Voice Input" title="Click to speak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/><line x1="8" x2="16" y1="22" y2="22"/></svg>
+          </button>
+          <span class="char-count" id="charCount">0/500</span>
+        </div>
+        <button class="send-btn" id="sendBtn" aria-label="Send message" title="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="chat-footer">
+        <span>Powered by LuxeStay AI · <a href="#" id="privacyLink">Privacy Policy</a></span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .split-layout -->
+
+<!-- OTP Modal -->
+<div class="modal-overlay" id="otpOverlay" role="dialog" aria-modal="true" aria-labelledby="otpTitle" hidden>
+  <div class="modal">
+    <div class="modal-icon">🔐</div>
+    <h3 id="otpTitle">Verify Your Identity</h3>
+    <p class="modal-sub">A 6-digit OTP has been sent to your registered email/phone.</p>
+    <div class="otp-inputs" id="otpInputs">
+      <input type="tel" maxlength="1" class="otp-box" aria-label="OTP digit 1"/>
+      <input type="tel" maxlength="1" class="otp-box" aria-label="OTP digit 2"/>
+      <input type="tel" maxlength="1" class="otp-box" aria-label="OTP digit 3"/>
+      <input type="tel" maxlength="1" class="otp-box" aria-label="OTP digit 4"/>
+      <input type="tel" maxlength="1" class="otp-box" aria-label="OTP digit 5"/>
+      <input type="tel" maxlength="1" class="otp-box" aria-label="OTP digit 6"/>
+    </div>
+    <p class="otp-timer" id="otpTimer">Resend in <span id="otpCountdown">30</span>s</p>
+    <button class="otp-verify-btn" id="otpVerifyBtn">Verify &amp; Continue</button>
+    <button class="otp-cancel-btn" id="otpCancelBtn">Cancel</button>
+  </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal-overlay" id="privacyOverlay" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+  <div class="modal modal-wide">
+    <h3 id="privacyTitle">🛡 Privacy &amp; Data Policy</h3>
+    <ul class="privacy-list">
+      <li>✅ All conversations are AES-256 encrypted in transit and at rest.</li>
+      <li>✅ No personal data is stored beyond your active session (24h auto-purge).</li>
+      <li>✅ We are fully GDPR &amp; PCI-DSS compliant.</li>
+      <li>✅ OTP verification is used for all sensitive actions (bookings, billing).</li>
+      <li>✅ You can request data deletion at any time by typing "delete my data".</li>
+      <li>✅ AI responses are audited for accuracy and bias quarterly.</li>
+    </ul>
+    <button class="otp-verify-btn" id="privacyCloseBtn">Got it</button>
+  </div>
+</div>
+
+<script src="chatbot.js"></script>
+</body>
+</html>
